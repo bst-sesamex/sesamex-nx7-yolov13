@@ -1,0 +1,644 @@
+{
+  "schema": 1,
+  "date": "2026-12-23",
+  "validation_source_commit": "0dc4b655d5a8a1367fbf6b5ef67fada6c8590c9a",
+  "target": "A2000L (NX7100)",
+  "compiler": "BSTNNX 0.0.17-prod / bst_ai_tools:2.2.0-a2000l",
+  "tool": {
+    "name": "bsnn-sampbench",
+    "schema_version": "1.2",
+    "build_version": "v1.5.7",
+    "build_revision": "v1.5.7-0-g640c56fe"
+  },
+  "fps_protocol": {
+    "batch": 1,
+    "parallel": [
+      1,
+      4
+    ],
+    "frames_per_trial": 500,
+    "trials_per_parallelism": 3,
+    "warmup_excluded": true,
+    "input": "first fixed-panel FP16 tensor (same for all trials)",
+    "device_fps_field": "performance.fps",
+    "wall_fps_field": "performance.wall_fps",
+    "end_to_end": false,
+    "extra_baseline": "p=1, 100 frames, one trial"
+  },
+  "eval_protocol": {
+    "dataset": "COCO val2017",
+    "seed": 0,
+    "images": 100,
+    "preprocess": "640x640 letterbox, pad 114, RGB/255, NCHW, little-endian FP16",
+    "reference": "ONNX Runtime FP32 on the exact board input FP16 values widened to FP32",
+    "capture": "bsnn-sampbench -l 1 -p 1 --skip-warmup --inp <input_dir> --out <output_dir> --save-output",
+    "metric": "per-image raw MAE and cosine before decode/NMS",
+    "thresholds": {
+      "raw_mae_max": 0.05,
+      "raw_cosine_min": 0.99
+    },
+    "coco_ap": "NOT_MEASURED"
+  },
+  "models": [
+    {
+      "variant": "yolov13n",
+      "package_files": {
+        "metadata.bin": {
+          "size": 227,
+          "sha256": "b5e21109bf05f73588073461a4c30b7373b3c45e78c297a129bfd7f8bb7c8fb1"
+        },
+        "weight_0.bin": {
+          "size": 10003136,
+          "sha256": "7cf24b98543d02778a5fbaefa151a2b9a4a13d6f53416fdb4c3724da8c7340fc"
+        },
+        "weight_1.bin": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "low_level_dag_0.bin": {
+          "size": 458548,
+          "sha256": "33785a9469458bb727166f841e51774981aaafb041f146b83383c481aeb75d8b"
+        },
+        "rvv_lib.bin": {
+          "size": 163840,
+          "sha256": "11befc0c8eacc0734d6ef9969e8e9ac797220c97f4c15ddfb658bd46997224eb"
+        }
+      },
+      "runtime_status": "PASS",
+      "numeric_status": "PASS",
+      "fps": {
+        "p1": {
+          "trials": [
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 201.32204158266504,
+              "board_wall_fps": 75.7687918347913
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 201.30996419903596,
+              "board_wall_fps": 76.04552328369437
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 201.95353695366015,
+              "board_wall_fps": 76.31655986927278
+            }
+          ],
+          "device_fps_median": 201.32204158266504,
+          "board_wall_fps_median": 76.04552328369437
+        },
+        "p4": {
+          "trials": [
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 201.51742621943234,
+              "board_wall_fps": 127.05547165659245
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 200.97125387573064,
+              "board_wall_fps": 127.31435212145178
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 201.43818808767074,
+              "board_wall_fps": 127.89087736467035
+            }
+          ],
+          "device_fps_median": 201.43818808767074,
+          "board_wall_fps_median": 127.31435212145178
+        },
+        "p1_100": {
+          "successful_frames": 100,
+          "warmup_frames": 1,
+          "device_fps": 201.2282975281116,
+          "board_wall_fps": 76.5542620437079
+        }
+      },
+      "eval": {
+        "images": 100,
+        "panel_basename_sha256": "f018bb5767ad90e02304ff0953b8a30d3aee8a44bd1095822544f0daaefd094b",
+        "input_hash_list_sha256": "ce59db574f9529a235cf1f23601006ba796cc1a6db9ba0becc6ca383ad2c5666",
+        "output_hash_list_sha256": "e60ada3ccb72057a25bbbc4fd2de7627484f2d26fe8e879b4d88f4206234325a",
+        "raw_output_sha256": "e4cdfa081ecef97b571d849cd55d8d00f441e86e71b02be0c188c56eb04d0876",
+        "first_frame_repeat_bit_exact": true,
+        "first_frame_output_sha256": "3654a8fd16d4358089858aa9dec544bb89a3738a626f0771dbebc2eff6e4780a",
+        "output_dtype": "little-endian FP16",
+        "output_shape": [
+          1,
+          84,
+          8400
+        ],
+        "statistics": {
+          "raw": {
+            "mae": {
+              "n": 100,
+              "minimum": 0.008626515348600287,
+              "mean": 0.016506184217529352,
+              "p95": 0.02317616207617844,
+              "maximum": 0.025105652709633046
+            },
+            "cosine": {
+              "n": 100,
+              "minimum": 0.9999882299371853,
+              "mean": 0.9999953834823497,
+              "p95": 0.999998103913275,
+              "maximum": 0.9999993224966829
+            }
+          },
+          "boxes": {
+            "mae": {
+              "n": 100,
+              "minimum": 0.18113254886297953,
+              "mean": 0.3466009650870447,
+              "p95": 0.486692407031854,
+              "maximum": 0.5271577686851933
+            },
+            "cosine": {
+              "n": 100,
+              "minimum": 0.9999882299374027,
+              "mean": 0.9999953834829768,
+              "p95": 0.9999981039133048,
+              "maximum": 0.9999993224971901
+            }
+          },
+          "scores": {
+            "mae": {
+              "n": 100,
+              "minimum": 3.297122284060433e-07,
+              "mean": 1.4451740535774399e-06,
+              "p95": 3.1860387351896076e-06,
+              "maximum": 4.580263004061722e-06
+            },
+            "cosine": {
+              "n": 100,
+              "minimum": 0.9977102439481517,
+              "mean": 0.999880490733693,
+              "p95": 0.9999988497624072,
+              "maximum": 0.9999997003239061
+            }
+          }
+        },
+        "fp32_reference_npz_sha256": "32a46843459a823867659cc06e5d885c5a3f4dbcb1e84ac330aa1376feabac57",
+        "source_onnx_sha256": "407ed0e66720e0b4710b432861fe7e91970dbe3c4bb5c202b1d2fdc2738701cb"
+      }
+    },
+    {
+      "variant": "yolov13s",
+      "package_files": {
+        "metadata.bin": {
+          "size": 232,
+          "sha256": "5b1a235c4b46d7c35d6796779d0d817004ace308f9f08613a28dd1b15b5f129f"
+        },
+        "weight_0.bin": {
+          "size": 23698784,
+          "sha256": "bfe59d6b13051e0b82a18ce8724ec7376ca2734ace5196550c6948e6ea389528"
+        },
+        "weight_1.bin": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "low_level_dag_0.bin": {
+          "size": 509268,
+          "sha256": "8b7a5485479738d1ea361ef8337f437b654e52937577a4e4c983cc0287b0d79b"
+        },
+        "rvv_lib.bin": {
+          "size": 163840,
+          "sha256": "11befc0c8eacc0734d6ef9969e8e9ac797220c97f4c15ddfb658bd46997224eb"
+        }
+      },
+      "runtime_status": "PASS",
+      "numeric_status": "PASS",
+      "fps": {
+        "p1": {
+          "trials": [
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 164.5021474110323,
+              "board_wall_fps": 70.1467202830785
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 164.16150734409337,
+              "board_wall_fps": 70.31595207377212
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 164.19272022020215,
+              "board_wall_fps": 71.13256848750393
+            }
+          ],
+          "device_fps_median": 164.19272022020215,
+          "board_wall_fps_median": 70.31595207377212
+        },
+        "p4": {
+          "trials": [
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 164.14674062024488,
+              "board_wall_fps": 126.69389740834963
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 164.03720495038039,
+              "board_wall_fps": 126.63440697360483
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 164.28950702633364,
+              "board_wall_fps": 127.16650393593046
+            }
+          ],
+          "device_fps_median": 164.14674062024488,
+          "board_wall_fps_median": 126.69389740834963
+        },
+        "p1_100": {
+          "successful_frames": 100,
+          "warmup_frames": 1,
+          "device_fps": 164.1874363773684,
+          "board_wall_fps": 70.45250233197783
+        }
+      },
+      "eval": {
+        "images": 100,
+        "panel_basename_sha256": "f018bb5767ad90e02304ff0953b8a30d3aee8a44bd1095822544f0daaefd094b",
+        "input_hash_list_sha256": "ce59db574f9529a235cf1f23601006ba796cc1a6db9ba0becc6ca383ad2c5666",
+        "output_hash_list_sha256": "75a48e3b56c9ea33c6ae3c60c302f32bf3c93e24749cd673460fa94cdbd1ae2b",
+        "raw_output_sha256": "812a93bce809b070a863da7cac3196142dbc379dd720aef1538fd35b02d62910",
+        "first_frame_repeat_bit_exact": true,
+        "first_frame_output_sha256": "73f4ed9f90a4f7875c9ce70fe880a1914639aa75cbbdc568860140f4eaaf3817",
+        "output_dtype": "little-endian FP16",
+        "output_shape": [
+          1,
+          84,
+          8400
+        ],
+        "statistics": {
+          "raw": {
+            "mae": {
+              "n": 100,
+              "minimum": 0.005907678219770628,
+              "mean": 0.007084907806309071,
+              "p95": 0.008074644215398651,
+              "maximum": 0.009128941141170304
+            },
+            "cosine": {
+              "n": 100,
+              "minimum": 0.9999993317700471,
+              "mean": 0.9999996385484264,
+              "p95": 0.999999757756634,
+              "maximum": 0.9999997939962704
+            }
+          },
+          "boxes": {
+            "mae": {
+              "n": 100,
+              "minimum": 0.12404580610848609,
+              "mean": 0.1487539137047671,
+              "p95": 0.16947434777021406,
+              "maximum": 0.1916619483984652
+            },
+            "cosine": {
+              "n": 100,
+              "minimum": 0.9999993317724656,
+              "mean": 0.9999996385488177,
+              "p95": 0.9999997577573339,
+              "maximum": 0.9999997939963118
+            }
+          },
+          "scores": {
+            "mae": {
+              "n": 100,
+              "minimum": 5.468069797470456e-07,
+              "mean": 1.4575113861688548e-06,
+              "p95": 3.0871123895936066e-06,
+              "maximum": 4.8596136094558805e-06
+            },
+            "cosine": {
+              "n": 100,
+              "minimum": 0.9994199314106096,
+              "mean": 0.999960544165335,
+              "p95": 0.9999992243412721,
+              "maximum": 0.999999886971013
+            }
+          }
+        },
+        "fp32_reference_npz_sha256": "5db4084a78c2a2544ca9c3b826de34b2577b33231b60204dcba875f9da9941b4",
+        "source_onnx_sha256": "e9ca772d097d8593e955a097a07a34beac6bcff09700496e238a84b21c1ab833"
+      }
+    },
+    {
+      "variant": "yolov13l",
+      "package_files": {
+        "metadata.bin": {
+          "size": 236,
+          "sha256": "ec762a9bd8ec37aab0d7b2ee0d2078a98d94ec611da19b59ca6ae282be75bdf4"
+        },
+        "weight_0.bin": {
+          "size": 56707936,
+          "sha256": "b11d8e7aff759dbd9e7aaf81dcf5e511bdbef362a8687c484a20f83eebe8a1d3"
+        },
+        "weight_1.bin": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "low_level_dag_0.bin": {
+          "size": 2348948,
+          "sha256": "b7e1571e175c7453521d3a9011b6ee66479415933d309aac57b93fbcc32d5c13"
+        },
+        "rvv_lib.bin": {
+          "size": 163840,
+          "sha256": "11befc0c8eacc0734d6ef9969e8e9ac797220c97f4c15ddfb658bd46997224eb"
+        }
+      },
+      "runtime_status": "PASS",
+      "numeric_status": "PASS",
+      "fps": {
+        "p1": {
+          "trials": [
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 35.899101983963874,
+              "board_wall_fps": 27.7703584636749
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 35.887826425800014,
+              "board_wall_fps": 27.738295396313948
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 35.87938470299655,
+              "board_wall_fps": 27.681389641192165
+            }
+          ],
+          "device_fps_median": 35.887826425800014,
+          "board_wall_fps_median": 27.738295396313948
+        },
+        "p4": {
+          "trials": [
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 35.860185440190946,
+              "board_wall_fps": 35.826622648645014
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 35.87400961724799,
+              "board_wall_fps": 35.840788336776676
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 35.854155335259655,
+              "board_wall_fps": 35.81969027000381
+            }
+          ],
+          "device_fps_median": 35.860185440190946,
+          "board_wall_fps_median": 35.826622648645014
+        },
+        "p1_100": {
+          "successful_frames": 100,
+          "warmup_frames": 1,
+          "device_fps": 35.90437372718995,
+          "board_wall_fps": 27.725115461243337
+        }
+      },
+      "eval": {
+        "images": 100,
+        "panel_basename_sha256": "f018bb5767ad90e02304ff0953b8a30d3aee8a44bd1095822544f0daaefd094b",
+        "input_hash_list_sha256": "ce59db574f9529a235cf1f23601006ba796cc1a6db9ba0becc6ca383ad2c5666",
+        "output_hash_list_sha256": "dce7bd03a1c85e85cc8cdb1a9c6a0f39de5b8a920e37c56f3ea0f20b86cadf58",
+        "raw_output_sha256": "7b13a707aa64d8967549f8b0faf03ba3f695a595b71b6481f1606c5151d64ae6",
+        "first_frame_repeat_bit_exact": true,
+        "first_frame_output_sha256": "e0d0627ae49be928a44b8e7236408ae3ac37e5832314bf44ed3057ada9570055",
+        "output_dtype": "little-endian FP16",
+        "output_shape": [
+          1,
+          84,
+          8400
+        ],
+        "statistics": {
+          "raw": {
+            "mae": {
+              "n": 100,
+              "minimum": 0.005596403385599117,
+              "mean": 0.008183876759635365,
+              "p95": 0.010164926167685209,
+              "maximum": 0.011433427785935046
+            },
+            "cosine": {
+              "n": 100,
+              "minimum": 0.9999987818373246,
+              "mean": 0.9999993911236814,
+              "p95": 0.9999996399787803,
+              "maximum": 0.999999822058977
+            }
+          },
+          "boxes": {
+            "mae": {
+              "n": 100,
+              "minimum": 0.11750744852281753,
+              "mean": 0.1718320610453685,
+              "p95": 0.21339569886525472,
+              "maximum": 0.24008478648605802
+            },
+            "cosine": {
+              "n": 100,
+              "minimum": 0.9999987818374123,
+              "mean": 0.9999993911244686,
+              "p95": 0.9999996399789831,
+              "maximum": 0.9999998220590197
+            }
+          },
+          "scores": {
+            "mae": {
+              "n": 100,
+              "minimum": 6.481820628756569e-07,
+              "mean": 1.4675453487074096e-06,
+              "p95": 2.9783221360828193e-06,
+              "maximum": 3.5242330992505663e-06
+            },
+            "cosine": {
+              "n": 100,
+              "minimum": 0.9925251691551312,
+              "mean": 0.9998353827780825,
+              "p95": 0.9999998139917545,
+              "maximum": 0.9999999263082712
+            }
+          }
+        },
+        "fp32_reference_npz_sha256": "88ffd8cb4a52930791a2a79e9d1182ab6a2c6b1e7c27a7b96800fcbb0d8baaf6",
+        "source_onnx_sha256": "faf8ef3a3a606ae26ed946ef495bd83cf4d1dc0905aa25dfec999c051c4b276b"
+      }
+    },
+    {
+      "variant": "yolov13x",
+      "package_files": {
+        "metadata.bin": {
+          "size": 236,
+          "sha256": "6862d68524adab60abaa83a7f0ff48f954d381da7cf46e6c2596fd3735e4207e"
+        },
+        "weight_0.bin": {
+          "size": 124959456,
+          "sha256": "6a1030f9f26c239288c3b74a48099b61744b6e1acead18658bb56f162ccfea0b"
+        },
+        "weight_1.bin": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "low_level_dag_0.bin": {
+          "size": 2558200,
+          "sha256": "797ea183208383488c159f6a31006a0cb4e559e2735660349ec644f57ca09abc"
+        },
+        "rvv_lib.bin": {
+          "size": 163840,
+          "sha256": "11befc0c8eacc0734d6ef9969e8e9ac797220c97f4c15ddfb658bd46997224eb"
+        }
+      },
+      "runtime_status": "PASS",
+      "numeric_status": "PASS",
+      "fps": {
+        "p1": {
+          "trials": [
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 24.214790616884866,
+              "board_wall_fps": 20.244927177984696
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 24.21525267429618,
+              "board_wall_fps": 20.245875631691565
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 24.208146680453044,
+              "board_wall_fps": 20.137025207205962
+            }
+          ],
+          "device_fps_median": 24.214790616884866,
+          "board_wall_fps_median": 20.244927177984696
+        },
+        "p4": {
+          "trials": [
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 24.18038879550423,
+              "board_wall_fps": 24.164078734107708
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 24.179176206762133,
+              "board_wall_fps": 24.162434575979958
+            },
+            {
+              "successful_frames": 500,
+              "warmup_frames": 1,
+              "device_fps": 24.183150022637847,
+              "board_wall_fps": 24.16700210465588
+            }
+          ],
+          "device_fps_median": 24.18038879550423,
+          "board_wall_fps_median": 24.164078734107708
+        },
+        "p1_100": {
+          "successful_frames": 100,
+          "warmup_frames": 1,
+          "device_fps": 24.210478149680313,
+          "board_wall_fps": 20.22254506391942
+        }
+      },
+      "eval": {
+        "images": 100,
+        "panel_basename_sha256": "f018bb5767ad90e02304ff0953b8a30d3aee8a44bd1095822544f0daaefd094b",
+        "input_hash_list_sha256": "ce59db574f9529a235cf1f23601006ba796cc1a6db9ba0becc6ca383ad2c5666",
+        "output_hash_list_sha256": "6330a0f90f347e6b4381a7b92c9286f7adc34dac1a7a239b9f569acb43ef7035",
+        "raw_output_sha256": "8e3bee6fd6ff57ad4740684dde798e964185ecbcf819484e70a00f51f832ae40",
+        "first_frame_repeat_bit_exact": true,
+        "first_frame_output_sha256": "d723ddb9114caeecf4b41ccca16696c04ee9ecea1be429e6ed804b6ef0c399f8",
+        "output_dtype": "little-endian FP16",
+        "output_shape": [
+          1,
+          84,
+          8400
+        ],
+        "statistics": {
+          "raw": {
+            "mae": {
+              "n": 100,
+              "minimum": 0.005005097380435927,
+              "mean": 0.006101580631024629,
+              "p95": 0.006771328932468414,
+              "maximum": 0.007541087100117588
+            },
+            "cosine": {
+              "n": 100,
+              "minimum": 0.9999994797855543,
+              "mean": 0.9999997369977778,
+              "p95": 0.9999998401477117,
+              "maximum": 0.9999998710871207
+            }
+          },
+          "boxes": {
+            "mae": {
+              "n": 100,
+              "minimum": 0.10508915742238363,
+              "mean": 0.12810223118002922,
+              "p95": 0.1421752131396816,
+              "maximum": 0.15832254754645483
+            },
+            "cosine": {
+              "n": 100,
+              "minimum": 0.9999994797862185,
+              "mean": 0.999999736998656,
+              "p95": 0.9999998401477205,
+              "maximum": 0.9999998710871325
+            }
+          },
+          "scores": {
+            "mae": {
+              "n": 100,
+              "minimum": 8.128378983764421e-07,
+              "mean": 1.5481035743973079e-06,
+              "p95": 2.9373880254016034e-06,
+              "maximum": 3.7550983418311393e-06
+            },
+            "cosine": {
+              "n": 100,
+              "minimum": 0.4853641309478738,
+              "mean": 0.9947652557597574,
+              "p95": 0.999999791058857,
+              "maximum": 0.9999998969822912
+            }
+          }
+        },
+        "fp32_reference_npz_sha256": "be2503cbc1e0eec6c429c2670d6f13bd9766cb07f6fdcc5e8dc31d784de2ff32",
+        "source_onnx_sha256": "24d8362f6179e6d8aa9a774ad266d3bd1f6bcc39d9e37825158419718e2ba3be"
+      }
+    }
+  ]
+}

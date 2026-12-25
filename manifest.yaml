@@ -1,0 +1,237 @@
+schema: 2
+name: sesamex-nx7-yolov13
+chip: NX-7100-D032-L
+bstnnx: bst_ai_tools 2.2.0-a2000l (BSTNNX 0.0.17-prod, FP16)
+bsnnrt: 0.13 (board libbsnnrt v1.5.7)
+precision: f16
+input:
+  shape: [1, 3, 640, 640]
+  format: RGB
+  preprocessing: letterbox, pad=114, BGR-to-RGB, /255, NCHW
+  input_bytes: little-endian FP16
+output:
+  names: [output0]
+  shape: [1, 84, 8400]
+  rows: 0..3 box(cx,cy,w,h), 4..83 COCO class scores
+evaluation_policy:
+  dataset: COCO val2017
+  panel_images: 100
+  seed: 0
+  panel_basename_sha256: f018bb5767ad90e02304ff0953b8a30d3aee8a44bd1095822544f0daaefd094b
+  reference: ONNX Runtime FP32 fed by the exact saved FP16 input bytes widened to FP32
+  raw_metrics: MAE and cosine similarity, positional comparison before decode/NMS
+  raw_thresholds:
+    cosine_min: 0.99
+    mae_max: 0.05
+  board_result_policy: package presence or compiler success is not board validation
+compile_policy:
+  image: bst_ai_tools:2.2.0-a2000l
+  target: NX-7100-D032-L
+  input_type: f16
+  flags: "-sr -ss --no-color"
+  simulation: SKIP (compile-only workflow)
+  onboard_stage: SKIP (compiler invocation only; hardware retest recorded separately)
+board_report: benchmarks/a2000l/board_retest_20261223.json
+task:
+  description: object detection (COCO, 80 classes)
+  chips:
+    a2000l:
+    - variant: yolov13n
+      source_onnx: conversion/assets/onnx/yolov13n.onnx
+      source_onnx_sha256: 407ed0e66720e0b4710b432861fe7e91970dbe3c4bb5c202b1d2fdc2738701cb
+      compile:
+        command: "bst_run -m=yolov13n.onnx -it=f16 -t=A2000L -sr -ss --no-color"
+        rewrite: none
+        compile: PASS
+        dagdump: PASS
+        happy: PASS
+        op_pack: PASS
+        simulation: SKIP
+      files:
+        metadata.bin:
+          size: 227
+          sha256: b5e21109bf05f73588073461a4c30b7373b3c45e78c297a129bfd7f8bb7c8fb1
+        weight_0.bin:
+          size: 10003136
+          sha256: 7cf24b98543d02778a5fbaefa151a2b9a4a13d6f53416fdb4c3724da8c7340fc
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 458548
+          sha256: 33785a9469458bb727166f841e51774981aaafb041f146b83383c481aeb75d8b
+        rvv_lib.bin:
+          size: 163840
+          sha256: 11befc0c8eacc0734d6ef9969e8e9ac797220c97f4c15ddfb658bd46997224eb
+      reference:
+        images: 100
+        local_fp32_npz_sha256: 32a46843459a823867659cc06e5d885c5a3f4dbcb1e84ac330aa1376feabac57
+        status: PASS
+      package_distribution: tracked
+      board_validation:
+        status: MEASURED
+        runtime: PASS
+        date: "2026-12-23"
+        images: 100
+        first_frame_repeat_bit_exact: true
+        raw_mae_mean: 0.01650618422
+        raw_mae_p95: 0.02317616208
+        raw_mae_max: 0.02510565271
+        raw_cosine_min: 0.999988229937
+        device_fps_p1_median: 201.322042
+        device_fps_p4_median: 201.438188
+        board_wall_fps_p1_median: 76.045523
+        board_wall_fps_p4_median: 127.314352
+        result: PASS
+    - variant: yolov13s
+      source_onnx: conversion/assets/onnx/yolov13s.onnx
+      source_onnx_sha256: e9ca772d097d8593e955a097a07a34beac6bcff09700496e238a84b21c1ab833
+      compile:
+        command: "bst_run -m=yolov13s.onnx -it=f16 -t=A2000L -sr -ss --no-color"
+        rewrite: none
+        compile: PASS
+        dagdump: PASS
+        happy: PASS
+        op_pack: PASS
+        simulation: SKIP
+      files:
+        metadata.bin:
+          size: 232
+          sha256: 5b1a235c4b46d7c35d6796779d0d817004ace308f9f08613a28dd1b15b5f129f
+        weight_0.bin:
+          size: 23698784
+          sha256: bfe59d6b13051e0b82a18ce8724ec7376ca2734ace5196550c6948e6ea389528
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 509268
+          sha256: 8b7a5485479738d1ea361ef8337f437b654e52937577a4e4c983cc0287b0d79b
+        rvv_lib.bin:
+          size: 163840
+          sha256: 11befc0c8eacc0734d6ef9969e8e9ac797220c97f4c15ddfb658bd46997224eb
+      reference:
+        images: 100
+        local_fp32_npz_sha256: 5db4084a78c2a2544ca9c3b826de34b2577b33231b60204dcba875f9da9941b4
+        status: PASS
+      package_distribution: tracked
+      board_validation:
+        status: MEASURED
+        runtime: PASS
+        date: "2026-12-23"
+        images: 100
+        first_frame_repeat_bit_exact: true
+        raw_mae_mean: 0.00708490781
+        raw_mae_p95: 0.00807464422
+        raw_mae_max: 0.00912894114
+        raw_cosine_min: 0.999999331770
+        device_fps_p1_median: 164.192720
+        device_fps_p4_median: 164.146741
+        board_wall_fps_p1_median: 70.315952
+        board_wall_fps_p4_median: 126.693897
+        result: PASS
+    - variant: yolov13l
+      source_onnx: conversion/assets/onnx/yolov13l.onnx
+      source_onnx_sha256: faf8ef3a3a606ae26ed946ef495bd83cf4d1dc0905aa25dfec999c051c4b276b
+      compile_input:
+        generated_by: conversion/rewrite_group_conv.py
+        source: conversion/assets/onnx/yolov13l.onnx
+        rewritten_sha256: ca83fda87ed567df23b8c37f502de937a14fdf1ba1a541e8a2f389eae4cd7b48
+        node: /model.3/conv/Conv
+        original_group: 4
+        rewritten_group: 1
+        original_weight_shape: [256, 64, 3, 3]
+        rewritten_weight_shape: [256, 256, 3, 3]
+        fp32_equivalence: max_abs=0, mae=0, cosine=1 on random 640x640 input
+      compile:
+        command: "bst_run -m=yolov13l.onnx -it=f16 -t=A2000L -sr -ss -salm auto --no-color"
+        rewrite: PASS
+        selected_sal: 0.9
+        compile: PASS
+        dagdump: PASS
+        happy: PASS
+        op_pack: PASS
+        simulation: SKIP
+      files:
+        metadata.bin:
+          size: 236
+          sha256: ec762a9bd8ec37aab0d7b2ee0d2078a98d94ec611da19b59ca6ae282be75bdf4
+        weight_0.bin:
+          size: 56707936
+          sha256: b11d8e7aff759dbd9e7aaf81dcf5e511bdbef362a8687c484a20f83eebe8a1d3
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 2348948
+          sha256: b7e1571e175c7453521d3a9011b6ee66479415933d309aac57b93fbcc32d5c13
+        rvv_lib.bin:
+          size: 163840
+          sha256: 11befc0c8eacc0734d6ef9969e8e9ac797220c97f4c15ddfb658bd46997224eb
+      reference:
+        images: 100
+        local_fp32_npz_sha256: 88ffd8cb4a52930791a2a79e9d1182ab6a2c6b1e7c27a7b96800fcbb0d8baaf6
+        status: PASS
+      package_distribution: local_build
+      board_validation:
+        status: MEASURED
+        runtime: PASS
+        date: "2026-12-23"
+        images: 100
+        first_frame_repeat_bit_exact: true
+        raw_mae_mean: 0.00818387676
+        raw_mae_p95: 0.01016492617
+        raw_mae_max: 0.01143342779
+        raw_cosine_min: 0.999998781837
+        device_fps_p1_median: 35.887826
+        device_fps_p4_median: 35.860185
+        board_wall_fps_p1_median: 27.738295
+        board_wall_fps_p4_median: 35.826623
+        result: PASS
+    - variant: yolov13x
+      source_onnx: conversion/assets/onnx/yolov13x.onnx
+      source_onnx_sha256: 24d8362f6179e6d8aa9a774ad266d3bd1f6bcc39d9e37825158419718e2ba3be
+      compile:
+        command: "bst_run -m=yolov13x.onnx -it=f16 -t=A2000L -sr -ss --no-color"
+        rewrite: none
+        compile: PASS
+        dagdump: PASS
+        happy: PASS
+        op_pack: PASS
+        simulation: SKIP
+      files:
+        metadata.bin:
+          size: 236
+          sha256: 6862d68524adab60abaa83a7f0ff48f954d381da7cf46e6c2596fd3735e4207e
+        weight_0.bin:
+          size: 124959456
+          sha256: 6a1030f9f26c239288c3b74a48099b61744b6e1acead18658bb56f162ccfea0b
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 2558200
+          sha256: 797ea183208383488c159f6a31006a0cb4e559e2735660349ec644f57ca09abc
+        rvv_lib.bin:
+          size: 163840
+          sha256: 11befc0c8eacc0734d6ef9969e8e9ac797220c97f4c15ddfb658bd46997224eb
+      reference:
+        images: 100
+        local_fp32_npz_sha256: be2503cbc1e0eec6c429c2670d6f13bd9766cb07f6fdcc5e8dc31d784de2ff32
+        status: PASS
+      package_distribution: tracked
+      board_validation:
+        status: MEASURED
+        runtime: PASS
+        date: "2026-12-23"
+        images: 100
+        first_frame_repeat_bit_exact: true
+        raw_mae_mean: 0.00610158063
+        raw_mae_p95: 0.00677132893
+        raw_mae_max: 0.00754108710
+        raw_cosine_min: 0.999999479786
+        device_fps_p1_median: 24.214791
+        device_fps_p4_median: 24.180389
+        board_wall_fps_p1_median: 20.244927
+        board_wall_fps_p4_median: 24.164079
+        result: PASS
