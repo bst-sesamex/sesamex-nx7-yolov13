@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect strict raw FP16 output evidence on an NX-7100-D032-L board.
+"""Collect strict raw FP16 output evidence on an NX-7100-D032-M board.
 
 The saved NPZ includes image IDs, exact input-byte hashes, output names/shapes,
 and dtype metadata.  The same FP16 input bytes are widened to FP32 by the PC

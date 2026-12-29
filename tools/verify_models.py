@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Black Sesame Technologies. All rights reserved.
 # Licensed under the Apache License, Version 2.0.
-"""Verify the complete NX-7100-D032-L YOLOv13 package inventory and SHA256 manifest.
+"""Verify the complete NX-7100-D032-M YOLOv13 package inventory and SHA256 manifest.
 
 This checks package completeness and provenance only.  It never labels a model
 as board-validated; that status belongs to the evaluation evidence in the

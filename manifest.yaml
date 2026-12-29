@@ -1,6 +1,6 @@
 schema: 2
 name: sesamex-nx7-yolov13
-chip: NX-7100-D032-L
+chip: NX-7100-D032-M
 bstnnx: bst_ai_tools 2.2.0-a2000l (BSTNNX 0.0.17-prod, FP16)
 bsnnrt: 0.13 (board libbsnnrt v1.5.7)
 precision: f16
@@ -26,7 +26,7 @@ evaluation_policy:
   board_result_policy: package presence or compiler success is not board validation
 compile_policy:
   image: bst_ai_tools:2.2.0-a2000l
-  target: NX-7100-D032-L
+  target: NX-7100-D032-M
   input_type: f16
   flags: "-sr -ss --no-color"
   simulation: SKIP (compile-only workflow)

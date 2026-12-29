@@ -4,7 +4,7 @@
 
 | 脚本 | 用途 |
 |---|---|
-| `verify_models.py` | 要求 NX-7100-D032-L 的 n/s/l/x 四个包完整，并校验 manifest SHA256 |
+| `verify_models.py` | 要求 NX-7100-D032-M 的 n/s/l/x 四个包完整，并校验 manifest SHA256 |
 | `verify_assets.py` | 校验 `conversion/assets/` 的 pt/onnx SHA256 |
 | `download_assets.sh` | 资产校验快捷入口 |
 | `deploy_to_board.sh <ssh-host-or-alias> [chip]` | 通过 SSH key/alias 推包并在板端编译 demo |

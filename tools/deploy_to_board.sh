@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Push runtime, model packages, and test data to an NX-7100-D032-L board.
+# Push runtime, model packages, and test data to an NX-7100-D032-M board.
 #
 # Usage:
 #   bash tools/deploy_to_board.sh <board-host-or-ssh-alias> [a2000l]

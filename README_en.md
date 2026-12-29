@@ -2,7 +2,7 @@ English | [简体中文](./README.md)
 
 # sesamex-nx7-yolov13
 
-YOLOv13 object detection on BST **NX-7100-D032-L** with BSTNNX FP16.
+YOLOv13 object detection on BST **NX-7100-D032-M** with BSTNNX FP16.
 
 - **Task**: detect 80 COCO classes and return boxes, class labels, and confidence scores.
 - **Upstream**: [iMoonLab YOLOv13](https://github.com/iMoonLab/YOLOv13) (AGPL-3.0)
@@ -22,7 +22,7 @@ YOLOv13 object detection on BST **NX-7100-D032-L** with BSTNNX FP16.
 
 ## 2. Supported models and board FPS
 
-> Test conditions: NX-7100-D032-L, batch 1, `bsnn-sampbench -l 100 -p 1`; `FPS` is the device-timed value printed by the tool.
+> Test conditions: NX-7100-D032-M, batch 1, `bsnn-sampbench -l 100 -p 1`; `FPS` is the device-timed value printed by the tool.
 
 | Model | Params | FPS |
 |---|---:|---:|
@@ -41,12 +41,12 @@ YOLOv13 object detection on BST **NX-7100-D032-L** with BSTNNX FP16.
 ├── runtime_envs.md              board and toolchain versions
 ├── LICENSE                      Apache-2.0 (code and configuration)
 ├── manifest.yaml                package checks, compilation, and board results
-├── conversion/                  ONNX export and NX-7100-D032-L compilation
+├── conversion/                  ONNX export and NX-7100-D032-M compilation
 ├── model/a2000l/                 n/s/x packages; L is built locally
 ├── runtime/cpp/                 C++ board demo
 ├── runtime/python/              Python board demo
 ├── evaluator/                   fixed 100-image evaluation
-├── benchmarks/                  NX-7100-D032-L FPS and board reports
+├── benchmarks/                  NX-7100-D032-M FPS and board reports
 ├── test_data/                   test images and visual examples
 └── tools/                       verification, deployment, and benchmarking
 ```

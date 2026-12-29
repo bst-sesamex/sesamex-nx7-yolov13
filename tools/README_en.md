@@ -4,7 +4,7 @@
 
 | script | purpose |
 |---|---|
-| `verify_models.py` | require complete NX-7100-D032-L n/s/l/x inventory and verify manifest SHA256 |
+| `verify_models.py` | require complete NX-7100-D032-M n/s/l/x inventory and verify manifest SHA256 |
 | `verify_assets.py` | verify pt/onnx SHA256 under `conversion/assets/` |
 | `download_assets.sh` | asset-verification shortcut |
 | `deploy_to_board.sh <ssh-host-or-alias> [chip]` | deploy through SSH and build the board demo |

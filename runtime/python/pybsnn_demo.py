@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""YOLOv13 detection demo on BST NX-7100-D032-L (BSNN runtime via ctypes).
+"""YOLOv13 detection demo on BST NX-7100-D032-M (BSNN runtime via ctypes).
 
 The compiled packages are the raw-head export; NMS runs here on CPU:
 

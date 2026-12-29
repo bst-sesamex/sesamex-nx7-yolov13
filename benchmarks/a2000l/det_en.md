@@ -5,7 +5,7 @@
 | item | value |
 |---|---|
 | task | object detection, `yolov13n/s/l/x` |
-| chip | NX-7100-D032-L |
+| chip | NX-7100-D032-M |
 | precision | FP16 (BSTNNX `f16`) |
 | input | 640x640 RGB letterbox, batch 1 |
 | metrics | device FPS and board-wall FPS; pure inference, submit/wait included, pre/post excluded |

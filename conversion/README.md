@@ -3,7 +3,7 @@
 # conversion — 模型导出与编译
 
 流程：iMoonLab `.pt` 导出单一 `[1,84,8400]` raw-head ONNX，再用
-`bst_ai_tools:2.2.0-a2000l` 编译为 NX-7100-D032-L BSTNNX FP16 包。
+`bst_ai_tools:2.2.0-a2000l` 编译为 NX-7100-D032-M BSTNNX FP16 包。
 
 ```
 .pt --export_onnx_yolov13.py--> .onnx --compile.sh--> output/a2000l/<variant>/<variant>.tgz
@@ -14,7 +14,7 @@
 | `export_onnx_yolov13.py` | n/s/l/x 导出，opset 13、640×640、raw head |
 | `rewrite_group_conv.py` | L 的 group=4→group=1 块对角数学等价改写 |
 | `assets/pt/`、`assets/onnx/` | n/s/l/x 上游资产 |
-| `compile.sh` | NX-7100-D032-L FP16 批量编译；L 自动 rewrite + `-salm auto` |
+| `compile.sh` | NX-7100-D032-M FP16 批量编译；L 自动 rewrite + `-salm auto` |
 
 ## 使用
 
@@ -59,7 +59,7 @@ bst_run -m=yolov13l.onnx -it=f16 -t=A2000L -sr -ss -salm auto --no-color
 
 ## L 等价改写
 
-原始 L 图的 `/model.3/conv/Conv` 为 group=4，权重 `[256,64,3,3]`，在 NX-7100-D032-L
+原始 L 图的 `/model.3/conv/Conv` 为 group=4，权重 `[256,64,3,3]`，在 NX-7100-D032-M
 工具链上触发 E9002。脚本只接受且只改写这一个明确的 grouped Conv：将原四组权重
 放进 `[256,256,3,3]` 的对角块，跨组元素保持零，并把 `group` 设为 1。原始 ONNX
 不覆盖，改写图只写入编译临时工作目录。改写前后须通过 ONNX checker 和 FP32 等价

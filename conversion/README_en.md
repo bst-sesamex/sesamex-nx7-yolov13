@@ -3,7 +3,7 @@
 # conversion — export and compilation
 
 The pipeline exports iMoonLab `.pt` checkpoints to one `[1,84,8400]` raw-head ONNX
-and compiles it to an NX-7100-D032-L BSTNNX FP16 package with
+and compiles it to an NX-7100-D032-M BSTNNX FP16 package with
 `bst_ai_tools:2.2.0-a2000l`.
 
 ```
@@ -15,7 +15,7 @@ and compiles it to an NX-7100-D032-L BSTNNX FP16 package with
 | `export_onnx_yolov13.py` | n/s/l/x export, opset 13, 640x640, raw head |
 | `rewrite_group_conv.py` | mathematically equivalent L group=4 to group=1 block-diagonal rewrite |
 | `assets/pt/`, `assets/onnx/` | n/s/l/x upstream assets |
-| `compile.sh` | NX-7100-D032-L FP16 batch compile; L automatically rewrites and uses `-salm auto` |
+| `compile.sh` | NX-7100-D032-M FP16 batch compile; L automatically rewrites and uses `-salm auto` |
 
 ## Usage
 
@@ -61,7 +61,7 @@ confidence filtering, NMS, and the inverse letterbox transform.
 ## Equivalent L rewrite
 
 The original L graph contains a group=4 `/model.3/conv/Conv` with weight shape
-`[256,64,3,3]`, which triggers E9002 in the NX-7100-D032-L toolchain. The script accepts and
+`[256,64,3,3]`, which triggers E9002 in the NX-7100-D032-M toolchain. The script accepts and
 rewrites only this unambiguous grouped Conv: it places the four group weights in the
 diagonal blocks of a `[256,256,3,3]` dense weight, keeps cross-group elements zero, and
 sets `group` to 1. The source ONNX is never overwritten; the rewritten graph is written

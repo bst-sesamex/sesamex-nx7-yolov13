@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compile YOLOv13 ONNX models to BSTNNX FP16 packages for NX-7100-D032-L.
+# Compile YOLOv13 ONNX models to BSTNNX FP16 packages for NX-7100-D032-M.
 #
 # Usage:
 #   bash compile.sh                         # all n/s/l/x variants

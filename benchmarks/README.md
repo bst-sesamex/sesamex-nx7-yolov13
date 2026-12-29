@@ -1,17 +1,17 @@
 简体中文 | [English](./README_en.md)
 
-# benchmarks — NX-7100-D032-L 板端 FPS
+# benchmarks — NX-7100-D032-M 板端 FPS
 
 > YOLOv13 n/s/l/x 的纯推理吞吐。device FPS 与 board wall FPS 分开记录，不是端到端 FPS。
 
 ## 实测结果
 
-2026-12-23 已完成四个模型的复测，详见 [NX-7100-D032-L FPS 表](./a2000l/det.md)和[逐轮实测记录](./a2000l/board_retest_20261223.json)。
+2026-12-23 已完成四个模型的复测，详见 [NX-7100-D032-M FPS 表](./a2000l/det.md)和[逐轮实测记录](./a2000l/board_retest_20261223.json)。
 
 
 ## 测量协议
 
-- NX-7100-D032-L，FP16，batch 1；
+- NX-7100-D032-M，FP16，batch 1；
 - 每个模型 p=1 和 p=4 各 3 轮；
 - 每轮 500 帧，带 warmup；
 - `device FPS` 是设备 timing window；`board wall FPS` 是板端墙钟；

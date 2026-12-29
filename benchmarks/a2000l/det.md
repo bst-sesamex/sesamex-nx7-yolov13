@@ -5,7 +5,7 @@
 | 项目 | 值 |
 |---|---|
 | 任务 | 目标检测，`yolov13n/s/l/x` |
-| 芯片 | NX-7100-D032-L |
+| 芯片 | NX-7100-D032-M |
 | 精度 | FP16（BSTNNX `f16`） |
 | 输入 | 640×640 RGB letterbox，batch 1 |
 | 指标 | device FPS、board wall FPS；纯推理，含 submit/wait，不含前后处理 |

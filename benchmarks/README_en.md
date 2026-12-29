@@ -1,18 +1,18 @@
 简体中文 | [English](./README.md)
 
-# benchmarks — NX-7100-D032-L board FPS
+# benchmarks — NX-7100-D032-M board FPS
 
 > Pure-inference throughput for YOLOv13 n/s/l/x. Device FPS and board-wall FPS are reported
 > separately; neither is end-to-end FPS.
 
 ## Results
 
-All four models were tested on 2026-12-23. See the [NX-7100-D032-L FPS table](./a2000l/det_en.md) and [per-trial report](./a2000l/board_retest_20261223.json).
+All four models were tested on 2026-12-23. See the [NX-7100-D032-M FPS table](./a2000l/det_en.md) and [per-trial report](./a2000l/board_retest_20261223.json).
 
 
 ## Measurement protocol
 
-- NX-7100-D032-L, FP16, batch 1;
+- NX-7100-D032-M, FP16, batch 1;
 - p=1 and p=4, three trials per model;
 - 500 frames per trial with warmup;
 - **device FPS** is the device timing window; **board wall FPS** is board wall-clock throughput;

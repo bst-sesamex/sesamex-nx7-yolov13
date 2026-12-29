@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rewrite supported grouped Conv nodes as mathematically equivalent dense Conv.
 
-The NX-7100-D032-L 2.2.0 compiler rejects the YOLOv13-L group=4 convolution in
+The NX-7100-D032-M 2.2.0 compiler rejects the YOLOv13-L group=4 convolution in
 ``/model.3/conv/Conv``.  A grouped convolution is equivalent to a dense
 convolution whose weight matrix is block diagonal.  This script performs only
 that restricted rewrite and refuses ambiguous graphs; it does not change the

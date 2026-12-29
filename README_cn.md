@@ -2,7 +2,7 @@
 
 # sesamex-nx7-yolov13
 
-YOLOv13 目标检测在 BST **NX-7100-D032-L** 上的 BSTNNX FP16 部署包。
+YOLOv13 目标检测在 BST **NX-7100-D032-M** 上的 BSTNNX FP16 部署包。
 
 - **用途**：检测 COCO 80 类目标，输出边界框、类别和置信度。
 - **上游**：[iMoonLab YOLOv13](https://github.com/iMoonLab/YOLOv13)（AGPL-3.0）
@@ -22,7 +22,7 @@ YOLOv13 目标检测在 BST **NX-7100-D032-L** 上的 BSTNNX FP16 部署包。
 
 ## 2. 支持的模型与板端 FPS
 
-> 测试条件：NX-7100-D032-L，batch 1，`bsnn-sampbench -l 100 -p 1`；取终端直接打印的 `FPS`（设备计时）。
+> 测试条件：NX-7100-D032-M，batch 1，`bsnn-sampbench -l 100 -p 1`；取终端直接打印的 `FPS`（设备计时）。
 
 | 模型 | 参数量 | FPS |
 |---|---:|---:|
@@ -41,12 +41,12 @@ YOLOv13 目标检测在 BST **NX-7100-D032-L** 上的 BSTNNX FP16 部署包。
 ├── runtime_envs.md              板端与工具链版本
 ├── LICENSE                      Apache-2.0（代码与配置）
 ├── manifest.yaml                包校验信息、编译与实测结果
-├── conversion/                  ONNX 导出与 NX-7100-D032-L 编译
+├── conversion/                  ONNX 导出与 NX-7100-D032-M 编译
 ├── model/a2000l/                 n/s/x 编译包；L 本地生成
 ├── runtime/cpp/                 C++ 板端 demo
 ├── runtime/python/              Python 板端 demo
 ├── evaluator/                   固定 100 图评估
-├── benchmarks/                  NX-7100-D032-L FPS 与实测报告
+├── benchmarks/                  NX-7100-D032-M FPS 与实测报告
 ├── test_data/                   测试图与可视化输出
 └── tools/                       校验、部署与测速脚本
 ```
